@@ -1,0 +1,49 @@
+name: ShopEase CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ShopEase Applications
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Cache Nx build outputs
+        uses: actions/cache@v4
+        with:
+          path: .nx/cache
+          key: ${{ runner.os }}-nx-${{ hashFiles('package-lock.json', 'nx.json', 'tsconfig.base.json') }}-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-nx-${{ hashFiles('package-lock.json', 'nx.json', 'tsconfig.base.json') }}-
+            ${{ runner.os }}-nx-
+
+      - name: Build Customer
+        run: npx nx build customer
+
+      - name: Build Admin
+        run: npx nx build admin
+
+      - name: Build Seller
+        run: npx nx build seller
