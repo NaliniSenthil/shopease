@@ -7,7 +7,7 @@ import { RouterLink } from '@angular/router';
   imports: [RouterLink],
   template: `
     <header class="header">
-      <h2>Shopease</h2>
+      <h2>Shopeases</h2>
 
       <nav>
         <a routerLink="/">Home</a>
