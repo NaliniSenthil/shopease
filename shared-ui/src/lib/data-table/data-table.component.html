@@ -1,0 +1,48 @@
+<div class="lib-table-wrapper">
+  <table class="lib-table">
+    <thead>
+      <tr>
+        @for (col of columns(); track col.key) {
+          <th [style.text-align]="col.align ?? 'left'">{{ col.label }}</th>
+        }
+        @if (actions().length > 0) {
+          <th class="lib-table__actions-col">Actions</th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of data(); track trackRow($index, row)) {
+        <tr class="lib-table__row" (click)="rowClick.emit(row)">
+          @for (col of columns(); track col.key) {
+            <td [style.text-align]="col.align ?? 'left'">
+              {{ getCellValue(row, col) }}
+            </td>
+          }
+          @if (actions().length > 0) {
+            <td class="lib-table__actions-cell">
+              <div class="lib-table__actions">
+                @for (action of actions(); track action.id) {
+                  <lib-button
+                    [label]="action.label"
+                    [variant]="action.variant ?? 'secondary'"
+                    size="sm"
+                    (clicked)="onAction(action.id, row, $event)"
+                  />
+                }
+              </div>
+            </td>
+          }
+        </tr>
+      } @empty {
+        <tr>
+          <td
+            class="lib-table__empty"
+            [attr.colspan]="columns().length + (actions().length > 0 ? 1 : 0)"
+          >
+            {{ emptyMessage() }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

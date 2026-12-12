@@ -1,0 +1,14 @@
+<section class="products">
+  <h2>Products</h2>
+
+  @for (product of products; track product.id) {
+    <article class="product-card">
+      <img [src]="product.image" [alt]="product.name" />
+      <h3>{{ product.name }}</h3>
+      <p class="description">{{ product.description }}</p>
+      <p class="price">Price: ₹{{ product.price }}</p>
+    </article>
+  } @empty {
+    <p>No products available.</p>
+  }
+</section>

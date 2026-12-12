@@ -1,0 +1,43 @@
+.lib-table-wrapper {
+  overflow-x: auto;
+}
+
+.lib-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.lib-table th,
+.lib-table td {
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.lib-table th {
+  background-color: #f9fafb;
+  font-weight: 600;
+  color: #111827;
+}
+
+.lib-table__row:hover {
+  background-color: #f3f4f6;
+  cursor: pointer;
+}
+
+.lib-table__actions-col,
+.lib-table__actions-cell {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.lib-table__actions {
+  display: inline-flex;
+  gap: 0.5rem;
+}
+
+.lib-table__empty {
+  text-align: center;
+  color: #6b7280;
+  padding: 1.25rem;
+}

@@ -1,0 +1,13 @@
+<button
+  class="lib-btn"
+  [attr.type]="type()"
+  [disabled]="disabled()"
+  [ngClass]="['lib-btn--' + variant(), 'lib-btn--' + size()]"
+  (click)="onClick($event)"
+>
+  @if (label()) {
+    {{ label() }}
+  } @else {
+    <ng-content />
+  }
+</button>

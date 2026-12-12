@@ -1,0 +1,21 @@
+<form class="lib-search" (submit)="onSubmit($event)">
+  <input
+    class="lib-search__input"
+    type="search"
+    [value]="query()"
+    [placeholder]="placeholder()"
+    [attr.aria-label]="placeholder()"
+    (input)="onInput($event)"
+  />
+
+  @if (showClear() && query()) {
+    <lib-button
+      label="Clear"
+      variant="secondary"
+      size="sm"
+      (clicked)="onClear()"
+    />
+  }
+
+  <lib-button [label]="buttonLabel()" type="submit" variant="primary" size="sm" />
+</form>

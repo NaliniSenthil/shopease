@@ -1,0 +1,57 @@
+.lib-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.lib-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.lib-btn--sm {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+.lib-btn--md {
+  padding: 0.5rem 1rem;
+  font-size: 0.9375rem;
+}
+
+.lib-btn--lg {
+  padding: 0.625rem 1.25rem;
+  font-size: 1rem;
+}
+
+.lib-btn--primary {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.lib-btn--primary:hover:not(:disabled) {
+  background-color: #1d4ed8;
+}
+
+.lib-btn--secondary {
+  background-color: #e5e7eb;
+  color: #111827;
+}
+
+.lib-btn--secondary:hover:not(:disabled) {
+  background-color: #d1d5db;
+}
+
+.lib-btn--danger {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+.lib-btn--danger:hover:not(:disabled) {
+  background-color: #b91c1c;
+}
